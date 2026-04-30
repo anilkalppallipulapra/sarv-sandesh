@@ -3,4 +3,5 @@
   <Project Path="SarvSandesh.Desktop/SarvSandesh.Desktop.csproj" />
   <Project Path="SarvSandesh.Domain/SarvSandesh.Domain.csproj" />
   <Project Path="SarvSandesh.Infrastructure/SarvSandesh.Infrastructure.csproj" />
+  <Project Path="SarvSandesh.Runner/SarvSandesh.Runner.csproj" />
 </Solution>

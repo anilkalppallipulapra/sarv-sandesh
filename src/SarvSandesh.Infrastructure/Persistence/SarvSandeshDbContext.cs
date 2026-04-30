@@ -10,14 +10,14 @@ namespace SarvSandesh.Infrastructure.Persistence
     {
         public SarvSandeshDbContext(DbContextOptions<SarvSandeshDbContext> options) : base(options) { }
 
-        public DbSet<Email> Emails => Set<Email>();
+        public DbSet<EmailMessage> Emails => Set<EmailMessage>();
         public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
         public DbSet<CalendarEvent> CalendarEvents => Set<CalendarEvent>();
         public DbSet<Contact> Contacts => Set<Contact>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            _ = modelBuilder.Entity<Email>(entity =>
+            _ = modelBuilder.Entity<EmailMessage>(entity =>
             {
                 _ = entity.ToTable("emails");
                 _ = entity.HasKey(x => x.Id);

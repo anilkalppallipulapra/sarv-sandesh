@@ -1,59 +1,60 @@
-## [ Visual Studio / .NET Core ]
+## [ Visual Studio / .NET ]
 # Build results
 [Dd]ebug/
 [Rr]elease/
-x64/
-x86/
 [Bb]in/
 [Oo]bj/
+x64/
+x86/
 
 # Native AOT / Publish artifacts
 publish/
 for-publish/
 
-# Visual Studio 2026 Cache & User Files
+# Visual Studio cache & user files
 .vs/
 *.user
 *.userosscache
 *.sln.docstates
 
-# Visual Studio Code
+## [ VS Code ]
 .vscode/
 
-## [ Testing & Performance ]
-# Test results
+## [ Testing ]
 TestResults/
 *.trx
 *.coverage
 
 ## [ Database & Security ]
-# Local SQLite databases (Keep your production schema, ignore local data)
+# SQLite / SQLCipher local data (DO NOT commit actual data)
 *.db
 *.db-shm
 *.db-wal
 
-# Secrets & Local Settings
-appsettings.Development.json
+# Secrets & local config
+.env
+.env.*
+!.env.example
 secrets.json
 *.pfx
 *.publishsettings
 
-## [ OS Generated Files ]
+# App config (keep template, ignore local overrides)
+appsettings.Development.json
+
+## [ OS Files ]
 .DS_Store
 Thumbs.db
 
-## [ Tooling ]
-# NuGet Packages
+## [ NuGet / Packages ]
 *.nupkg
-# Restore artifacts
-project.lock.json
-project.fragment.lock.json
 artifacts/
 
-# Entity Framework Compiled Models Tooling
-# Only ignore the log files, keep the generated .cs files
-*.log 
+## [ Logs ]
+*.log
 
-# Temporary backup/swap files
+## [ Temp files ]
 *.~
+*.tmp
+*.swp
 *.oeo~
