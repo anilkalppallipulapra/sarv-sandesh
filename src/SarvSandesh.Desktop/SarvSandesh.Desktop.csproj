@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>SarvSandesh.Desktop</AssemblyName>
+    <RootNamespace>SarvSandesh.Desktop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SarvSandesh.Application/SarvSandesh.Application.csproj" />
+    <ProjectReference Include="../SarvSandesh.Infrastructure/SarvSandesh.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

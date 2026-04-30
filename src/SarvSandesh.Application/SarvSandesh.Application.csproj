@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SarvSandesh.Application</AssemblyName>
+    <RootNamespace>SarvSandesh.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SarvSandesh.Domain/SarvSandesh.Domain.csproj" />
+  </ItemGroup>
+</Project>
