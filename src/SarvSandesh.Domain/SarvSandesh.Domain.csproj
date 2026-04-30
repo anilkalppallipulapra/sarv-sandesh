@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>SarvSandesh.Domain</AssemblyName>
+    <RootNamespace>SarvSandesh.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>
