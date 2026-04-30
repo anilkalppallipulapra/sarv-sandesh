@@ -1,0 +1,10 @@
+[*.cs]
+# Enforcement of Visibility and Style
+dotnet_analyzer_diagnostic.category-Style.severity = warning
+dotnet_analyzer_diagnostic.category-Design.severity = error
+
+# Ensure we don't use platform-specific APIs without protection
+dotnet_diagnostic.CA1416.severity = error
+
+# Catch the Inconsistent Accessibility (the error you had)
+dotnet_diagnostic.CS0051.severity = error
