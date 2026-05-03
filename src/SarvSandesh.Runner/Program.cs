@@ -1,4 +1,5 @@
 ﻿using DotNetEnv;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Threading.Tasks;
 
@@ -52,7 +53,7 @@ class Program
         string? username = Environment.GetEnvironmentVariable("EMAIL_USERNAME");
         string? password = Environment.GetEnvironmentVariable("EMAIL_PASSWORD");
 
-        // Basic validation (fail fast, clear message)
+        // Validation
         if (string.IsNullOrWhiteSpace(host) ||
             string.IsNullOrWhiteSpace(portStr) ||
             string.IsNullOrWhiteSpace(username) ||
@@ -69,7 +70,7 @@ class Program
             return;
         }
 
-        // Proper wiring
+        // Email client
         Application.Abstractions.IEmailClient emailClient =
             new Infrastructure.Email.MailKitEmailClient(
                 host,
@@ -78,9 +79,21 @@ class Program
                 password
             );
 
-        Application.Abstractions.IEmailRepository repository =
-            new Infrastructure.Persistence.InMemoryEmailRepository();
+        // DbContext (SQLite)
+        var options = new DbContextOptionsBuilder<Infrastructure.Persistence.SarvSandeshDbContext>()
+            .UseSqlite("Data Source=sarv-sandesh.db")
+            .Options;
 
+        await using var dbContext = new Infrastructure.Persistence.SarvSandeshDbContext(options);
+
+        // Ensure DB + tables created
+         await dbContext.Database.EnsureCreatedAsync();
+
+        // Repository (EF-based)
+        Application.Abstractions.IEmailRepository repository =
+            new Infrastructure.Persistence.EfEmailRepository(dbContext);
+
+        // Use case
         var useCase = new Application.UseCases.SyncEmailUseCase(emailClient, repository);
 
         await useCase.ExecuteAsync();

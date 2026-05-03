@@ -3,6 +3,7 @@ namespace SarvSandesh.Domain.Entities
     public sealed record EmailMessage(
         Guid Id,
         string MessageId,
+        string ConversationId,
         string ThreadId,
         string From,
         IReadOnlyList<string> To,

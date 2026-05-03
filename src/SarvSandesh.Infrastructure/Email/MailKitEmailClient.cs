@@ -54,6 +54,14 @@ namespace SarvSandesh.Infrastructure.Email
 
                 var messageId = message.MessageId ?? Guid.NewGuid().ToString();
 
+                // Conversation grouping:
+                // If the email is a reply, use In-Reply-To header as conversation root.
+                // Otherwise, treat this email as the start of a new conversation.
+                string conversationId =
+                    !string.IsNullOrWhiteSpace(message.InReplyTo)
+                        ? message.InReplyTo
+                        : messageId;
+
                 // Temporary thread id (will improve later)
                 var threadId = messageId;
 
@@ -64,6 +72,7 @@ namespace SarvSandesh.Infrastructure.Email
                 emails.Add(new EmailMessage(
                     Id: Guid.NewGuid(),
                     MessageId: messageId,
+                    ConversationId: conversationId, 
                     ThreadId: threadId,
                     From: from,
                     To: to,

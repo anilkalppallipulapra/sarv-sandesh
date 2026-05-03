@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="src\SarvSandesh.Application/SarvSandesh.Application.csproj" />
+  <Project Path="src\SarvSandesh.Desktop/SarvSandesh.Desktop.csproj" />
+  <Project Path="src\SarvSandesh.Domain/SarvSandesh.Domain.csproj" />
+  <Project Path="src\SarvSandesh.Infrastructure/SarvSandesh.Infrastructure.csproj" />
+  <Project Path="src\SarvSandesh.Runner/SarvSandesh.Runner.csproj" />
+</Solution>

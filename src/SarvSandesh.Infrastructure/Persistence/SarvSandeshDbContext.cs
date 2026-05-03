@@ -21,8 +21,18 @@ namespace SarvSandesh.Infrastructure.Persistence
             {
                 _ = entity.ToTable("emails");
                 _ = entity.HasKey(x => x.Id);
+                _ = entity.Property(x => x.MessageId)
+                .IsRequired();
+                // // Ensures idempotency: prevents duplicate emails across multiple sync runs
+                _ = entity.HasIndex(x => x.MessageId)
+                    .IsUnique();
+                _ = entity.Property(x => x.ConversationId)
+                    .IsRequired();
+                // Index to support efficient querying/grouping of emails by conversation
+                _ = entity.HasIndex(x => x.ConversationId);
                 _ = entity.Property(x => x.To)
-                    .HasConversion(v => string.Join(';', v), v => v.Split(';', StringSplitOptions.RemoveEmptyEntries))
+                    .HasConversion(v => string.Join(';', v),
+                    v => v.Split(';', StringSplitOptions.RemoveEmptyEntries))
                     .HasColumnName("to_recipients");
             });
 
